@@ -8,30 +8,29 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { SERVICES, SITE } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <section className="container-site section-y">
+      <p className="eyebrow">Error 404</p>
+      <h1 className="mt-3 text-step-3">This page does not exist</h1>
+      <p className="measure mt-4 text-muted-foreground">The link may be old or mistyped. These pages might help:</p>
+      <ul className="mt-6 space-y-2">
+        <li><Link to="/" className="link-draw text-primary">Home</Link></li>
+        {SERVICES.map((s) => (
+          <li key={s.slug}><Link to="/services/$slug" params={{ slug: s.slug }} className="link-draw text-primary">{s.name}</Link></li>
+        ))}
+        <li><Link to="/contact" className="link-draw text-primary">Contact us</Link></li>
+      </ul>
+    </section>
   );
 }
 
@@ -41,35 +40,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
+    <section className="container-site section-y">
+      <h1 className="text-step-2">This page didn't load</h1>
+      <p className="mt-2 text-muted-foreground">Something went wrong on our end. Try again or go back home.</p>
+      <div className="mt-6 flex gap-3">
+        <button onClick={() => { router.invalidate(); reset(); }} className="inline-flex h-11 items-center rounded-md bg-primary px-4 font-semibold text-primary-foreground">Try again</button>
+        <a href="/" className="inline-flex h-11 items-center rounded-md border px-4 font-semibold">Go home</a>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -77,22 +56,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#2f5cff" },
+      { property: "og:site_name", content: SITE.legalName },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/favicon.svg" },
+      { rel: "manifest", href: "/site.webmanifest" },
+    ],
+    scripts: [
       {
-        rel: "stylesheet",
-        href: appCss,
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: SITE.name,
+              legalName: SITE.legalName,
+              url: "/",
+              logo: "/favicon.svg",
+              description: SITE.description,
+              slogan: SITE.tagline,
+              ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+              ...(SITE.email ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email } } : {}),
+            },
+            { "@type": "WebSite", name: SITE.legalName, url: "/" },
+          ],
+        }),
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -103,11 +100,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
       </head>
       <body>
+        <a href="#main" className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
         {children}
         <Scripts />
       </body>
@@ -117,11 +115,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            <Outlet />
+          </main>
+          <Footer />
+        </MotionConfig>
+      </LazyMotion>
     </QueryClientProvider>
   );
 }
