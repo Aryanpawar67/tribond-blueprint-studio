@@ -35,7 +35,7 @@ export function Header() {
       if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
       if (e.key === "Tab" && panelRef.current) {
         const items = [toggleRef.current!, ...panelRef.current.querySelectorAll<HTMLElement>("a")];
-        const first = items[0], last = items[items.length - 1];
+        const first = items[0]!, last = items[items.length - 1]!;
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }

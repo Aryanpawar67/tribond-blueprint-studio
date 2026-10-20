@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Company identity, services, process and FAQs live only in `src/lib/site.ts`; pages, footer and JSON-LD read from it so names and contact details stay consistent.
+- Per-route head tags go through `pageMeta()` in `src/lib/seo.ts`; JSON-LD must only describe content visible on that page.
+- Motion uses `m.*` components under the root `LazyMotion`/`MotionConfig reducedMotion="user"`; animate only opacity and transform.
+- Proof components (testimonials) render nothing when their data array is empty; never add placeholder proof.
