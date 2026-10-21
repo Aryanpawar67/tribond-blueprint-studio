@@ -1,7 +1,7 @@
 {
   "name": "Tribond Innovations LLP",
   "short_name": "Tribond",
-  "icons": [{ "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }],
+  "icons": [{ "src": "/favicon.png", "type": "image/png", "sizes": "64x64" }],
   "theme_color": "#2f5cff",
   "background_color": "#fafafe",
   "display": "browser"

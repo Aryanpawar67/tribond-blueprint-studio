@@ -10,14 +10,14 @@ export function Footer() {
     <footer className="border-t bg-secondary/50">
       <div className="container-site grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Logo />
+          <Logo className="h-14 w-48" />
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">{SITE.tagline} {SITE.description}</p>
           <address className="mt-6 text-sm not-italic text-muted-foreground">
             <strong className="font-semibold text-foreground">{SITE.legalName}</strong>
             <br />
-            {SITE.address || "Registered office: to be confirmed"}
+            {SITE.location}
             <br />
-            {SITE.email ? <a className={a} href={`mailto:${SITE.email}`}>{SITE.email}</a> : "Email: to be confirmed"}
+            <a className={a} href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </address>
         </div>
         <div className="md:col-span-3">

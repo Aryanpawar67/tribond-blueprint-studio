@@ -5,11 +5,10 @@ export const SITE = {
   legalName: "Tribond Innovations LLP",
   tagline: "Ideas. Engineered into Impact.",
   description:
-    "Tribond Innovations LLP designs and builds web products, mobile apps and internal software for businesses that need dependable engineering.",
-  email: "", // [CONFIRM: contact email]
-  phone: "", // [CONFIRM: phone number]
-  address: "", // [CONFIRM: registered office address]
-  hours: "Monday to Friday, 10:00 to 18:00 IST", // [CONFIRM: business hours]
+    "Tribond Innovations LLP is an independent software development company in Pune, Maharashtra, helping businesses plan and build web products, mobile apps and digital tools.",
+  email: "tribondinnovations@gmail.com",
+  phone: "+91 9021044679",
+  location: "Pune, Maharashtra",
   sameAs: [] as string[], // [CONFIRM: real social profile URLs]
   updated: "2026-10-19",
 };
@@ -29,9 +28,9 @@ export const SERVICES: Service[] = [
   {
     slug: "web-development",
     name: "Web product development",
-    short: "Websites, web apps and customer portals built to be maintained.",
+      short: "Custom websites, web apps and customer portals designed for clarity and long-term use.",
     definition:
-      "Web product development is the design and build of a website or browser-based application, from first scope to launch. It suits founders and teams who need a product their customers use every day. We agree the scope in writing, build in short reviewed cycles, and hand over the code, hosting access and documentation.",
+      "We plan and build websites, web applications and customer portals around your business goals and your users’ needs. Depending on the project, work can include discovery, interface design, front-end and back-end development, launch preparation and handover. You approve a written scope before work begins and review progress as the product takes shape.",
     includes: [
       "Scoping workshop and written specification",
       "Interface design and a clickable prototype",
@@ -45,7 +44,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "What does a web project cost?",
-        a: "It depends on scope. After a discovery call we send a written estimate with a fixed price for a defined scope, or a monthly rate for ongoing work. We do not quote before we understand the problem.",
+        a: "Pricing depends on the agreed scope. After an initial conversation, we provide a written estimate for a defined project or a monthly arrangement for ongoing work. You can review the proposal before deciding whether to proceed.",
       },
       {
         q: "Which technologies do you use?",
@@ -60,9 +59,9 @@ export const SERVICES: Service[] = [
   {
     slug: "mobile-apps",
     name: "Mobile app development",
-    short: "iOS and Android apps from one codebase where it makes sense.",
+      short: "iOS and Android apps planned around your users, product and platform needs.",
     definition:
-      "Mobile app development covers the design, build and store release of apps for iPhone and Android. It is for companies whose customers or field staff need something on their phone, not just a website. We confirm the platforms and features up front, ship test builds as we go, and manage the App Store and Play Store submission.",
+      "We design and develop mobile apps for iOS and Android, from early product planning through testing and release preparation. The right approach depends on your users, required features and budget. Platforms, milestones and deliverables are agreed in advance, with review builds shared as development progresses.",
     includes: [
       "Platform and feature scoping",
       "Interface design following iOS and Android conventions",
@@ -91,9 +90,9 @@ export const SERVICES: Service[] = [
   {
     slug: "product-design",
     name: "Product and UX design",
-    short: "Research, flows and interfaces your team can build from.",
+      short: "Research, user journeys and interface design that give your team a clear path to build.",
     definition:
-      "Product and UX design is the work of deciding what a product should do and how people will use it, before and during the build. It is for teams who have an idea or an existing product that confuses users. We interview users where possible, map the key flows, and deliver tested prototypes and a design system.",
+      "We help define what a digital product should do and make it clear and useful for the people who rely on it. Work can include user and stakeholder research, journey mapping, wireframes, interface design and interactive prototypes. The result is a considered direction your team can use to make confident product and development decisions.",
     includes: [
       "User and stakeholder interviews",
       "Flow mapping and wireframes",
@@ -120,19 +119,19 @@ export const SERVICES: Service[] = [
 export const PROCESS = [
   {
     name: "Discovery",
-    text: "A call to understand the problem, the people affected and what success looks like. No charge, no obligation.",
+    text: "An initial conversation to understand your goals, your users and the challenge you want to solve.",
   },
   {
     name: "Scoping",
-    text: "We write down what will be built, what will not, the price model and the milestones. You approve it before work starts.",
+    text: "You receive a written proposal covering deliverables, exclusions, pricing and milestones. Work begins after the scope is approved.",
   },
   {
     name: "Build",
-    text: "Short cycles with a working version to review at the end of each. You see progress in the product, not in slide decks.",
+    text: "Development progresses in focused cycles, with working versions shared for review and feedback along the way.",
   },
   {
     name: "Handover",
-    text: "Code, accounts, documentation and a walkthrough for your team. Ongoing support is available but never required.",
+    text: "The agreed code, project documentation and relevant access are handed over, with a walkthrough to support your next steps.",
   },
 ];
 

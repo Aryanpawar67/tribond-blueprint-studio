@@ -64,9 +64,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", href: "/favicon.svg" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
     scripts: [
@@ -80,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: SITE.name,
               legalName: SITE.legalName,
               url: "/",
-              logo: "/favicon.svg",
+              logo: "/favicon.png",
               description: SITE.description,
               slogan: SITE.tagline,
               ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
