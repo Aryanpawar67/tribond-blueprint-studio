@@ -8,7 +8,7 @@ export const Route = createFileRoute("/process")({
   head: () => ({
     ...pageMeta({
       title: "How we work | Tribond Innovations LLP",
-      description: "How a Tribond engagement runs: a free discovery call, a written scope you approve, a build in short reviewed cycles, and a full handover of code and accounts.",
+      description: "A clear project process, from an initial conversation and written proposal through development reviews and an agreed handover.",
       path: "/process",
     }),
     scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "How we work", path: "/process" }]), faqLd(GENERAL_FAQS)],
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/process")({
 function ProcessPage() {
   return (
     <>
-      <PageHeader crumbs={[{ name: "How we work" }]} eyebrow="Process" title="How an engagement works" lead="The same four steps for every project. Timelines are set per project in the written scope, not promised up front." />
+      <PageHeader crumbs={[{ name: "How we work" }]} eyebrow="Process" title="A clear process from first conversation to handover" lead="Expect a shared plan, clear points for review and agreed milestones. The schedule and deliverables are tailored to the scope of each project." />
       <ol className="container-site pb-16">
         {PROCESS.map((p, i) => (
           <Reveal as="li" key={p.name} className="grid gap-4 border-t py-10 md:grid-cols-12">

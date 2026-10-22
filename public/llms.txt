@@ -1,13 +1,13 @@
 # Tribond Innovations LLP
 
-> Ideas. Engineered into Impact. Tribond Innovations LLP designs and builds web products, mobile apps and internal software for businesses that need dependable engineering.
+> Ideas. Engineered into Impact. Tribond Innovations LLP is an independent software development company based in Pune, Maharashtra, working with businesses on web products, mobile apps and product design.
 
 ## Services
-- [Web product development](/services/web-development): websites, web apps and customer portals.
-- [Mobile app development](/services/mobile-apps): iOS and Android apps.
-- [Product and UX design](/services/product-design): research, flows and interface design.
+- [Web product development](/services/web-development): custom websites, web apps and customer portals.
+- [Mobile app development](/services/mobile-apps): product planning and development for iOS and Android.
+- [Product and UX design](/services/product-design): user research, product journeys and interface design.
 
 ## Company
-- [How we work](/process): discovery, scoping, build, handover.
+- [How we work](/process): project discovery, written scope, development reviews and handover.
 - [About](/about)
 - [Contact](/contact)

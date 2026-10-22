@@ -10,8 +10,8 @@ import { Testimonials } from "@/components/site/ProofSlot";
 export const Route = createFileRoute("/")({
   head: () => {
     const h = pageMeta({
-      title: "Tribond Innovations LLP | Web, Mobile and Product Design",
-      description: "Tribond Innovations LLP designs and builds web products, mobile apps and internal tools, with written scopes, reviewed cycles and full code handover.",
+      title: "Tribond Innovations LLP | Software Development in Pune",
+      description: "An independent software development company in Pune, Maharashtra, building web products, mobile apps and digital experiences through direct, well-scoped collaboration.",
       path: "/",
     });
     return { ...h, scripts: [jsonLd({ "@type": "WebPage", name: "Tribond Innovations LLP", url: "/" }), faqLd(GENERAL_FAQS)] };
@@ -30,7 +30,7 @@ function Index() {
         </m.h1>
         <div className="mt-10 grid gap-8 md:grid-cols-12">
           <m.p className="measure text-step-1 leading-relaxed text-muted-foreground md:col-span-7 md:col-start-6" {...t(0.12)}>
-            We design and build web products, mobile apps and the software teams use behind the scenes. Every project starts with a written scope and ends with you owning the code.
+            From early product decisions to launch, work directly with your development partner. Agree on a clear scope, review progress as the product takes shape, and receive a considered handover.
           </m.p>
           <m.div className="flex flex-wrap gap-3 md:col-span-7 md:col-start-6" {...t(0.18)}>
             <Link to="/contact" className="inline-flex h-12 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Start a project</Link>
@@ -43,7 +43,7 @@ function Index() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 id="services" className="text-step-2">What we do</h2>
-            <p className="mt-3 text-muted-foreground">Three services, often combined in one engagement.</p>
+            <p className="mt-3 text-muted-foreground">Product design and software development, shaped around the work your business needs done.</p>
           </div>
           <ol className="border-t md:col-span-8">
             {SERVICES.map((s, i) => (

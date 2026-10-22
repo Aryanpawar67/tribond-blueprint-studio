@@ -8,7 +8,7 @@ export const Route = createFileRoute("/services/")({
   head: () => ({
     ...pageMeta({
       title: "Services | Tribond Innovations LLP",
-      description: "Web product development, mobile app development and product design from Tribond Innovations LLP. See what each service covers and who it suits best.",
+      description: "Explore web development, mobile app development and product design from Tribond Innovations LLP, an independent software company in Pune, Maharashtra.",
       path: "/services",
     }),
     scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])],
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/services/")({
 function ServicesPage() {
   return (
     <>
-      <PageHeader crumbs={[{ name: "Services" }]} eyebrow="Services" title="What we build, and for whom" lead="Each service can run on its own or as part of a larger engagement. Every one starts with a written scope." />
+      <PageHeader crumbs={[{ name: "Services" }]} eyebrow="Services" title="Digital products, planned and built with care" lead="From a new website or mobile app to a clearer product experience, we shape the work around your goals, users and delivery needs." />
       <section className="container-site pb-24">
         {SERVICES.map((s, i) => (
           <Reveal key={s.slug} className="grid gap-6 border-t py-12 md:grid-cols-12">
