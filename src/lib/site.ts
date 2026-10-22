@@ -32,10 +32,10 @@ export const SERVICES: Service[] = [
     definition:
       "We plan and build websites, web applications and customer portals around your business goals and your users’ needs. Depending on the project, work can include discovery, interface design, front-end and back-end development, launch preparation and handover. You approve a written scope before work begins and review progress as the product takes shape.",
     includes: [
-      "Scoping workshop and written specification",
+      "Project discovery and a written specification",
       "Interface design and a clickable prototype",
       "Front-end and back-end build, with tests for core flows",
-      "Hosting setup, launch checklist and handover documentation",
+      "Launch preparation and handover documentation",
     ],
     forWho: [
       "Founders turning a validated idea into a first product",
@@ -48,7 +48,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Which technologies do you use?",
-        a: "We choose per project and explain why. Typically a modern TypeScript stack with React on the front end and a managed database, because it is widely supported and easy to hire for later.",
+        a: "Technology choices depend on your product requirements, existing systems and long-term plans. We explain the trade-offs as part of project planning.",
       },
       {
         q: "Who owns the code?",
@@ -79,11 +79,11 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How long does an app take to build?",
-        a: "Timelines depend on the feature list. We give a schedule with milestones once the scope is written down, and we update it openly if the scope changes.",
+        a: "The schedule depends on the agreed features and project scope. We outline milestones in the written proposal and discuss any changes together.",
       },
       {
         q: "Will you handle the app store submission?",
-        a: "Yes. We prepare the listing and submit under your developer accounts so the app stays in your name.",
+        a: "Release support can be included in the project scope. App listings are prepared under your developer accounts so the app remains in your business’s name.",
       },
     ],
   },
@@ -138,14 +138,14 @@ export const PROCESS = [
 export const GENERAL_FAQS = [
   {
     q: "How do engagements usually work?",
-    a: "Either a fixed price for a clearly defined scope, or a monthly retainer for ongoing product work. We recommend one after the discovery call based on how settled your requirements are.",
+    a: "Engagements can be scoped as a fixed-price project or an ongoing monthly arrangement. The right format depends on how clearly the work is defined and what support you need.",
   },
   {
     q: "How do you price projects?",
-    a: "We price from the written scope, not from a rate card. You get a single number or monthly figure before you commit, and changes to scope are priced separately and agreed in writing.",
+    a: "We prepare pricing against the agreed scope rather than a generic rate card. You can review the written estimate before committing, and any changes are discussed before the scope is updated.",
   },
   {
     q: "Do you work with clients outside India?",
-    a: "Yes. We work remotely and schedule calls to overlap with your working hours.",
+    a: "Yes. We are based in Pune, Maharashtra, and can discuss remote collaboration for projects in other locations.",
   },
 ];

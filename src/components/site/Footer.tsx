@@ -18,6 +18,8 @@ export function Footer() {
             {SITE.location}
             <br />
             <a className={a} href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <br />
+            <a className={a} href={`tel:${SITE.phone.replaceAll(" ", "")}`}>{SITE.phone}</a>
           </address>
         </div>
         <div className="md:col-span-3">
