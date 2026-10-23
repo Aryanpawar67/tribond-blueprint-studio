@@ -22,6 +22,8 @@ export function Footer() {
             <a className={a} href={`tel:${SITE.phone.replaceAll(" ", "")}`}>{SITE.phone}</a>
             <br />
             <a className={a} href={`tel:${SITE.phone.replaceAll(" ", "")}`}>{SITE.phone}</a>
+            <br />
+            <a className={a} href={`tel:${SITE.phone.replaceAll(" ", "")}`}>{SITE.phone}</a>
           </address>
         </div>
         <div className="md:col-span-3">
