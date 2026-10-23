@@ -52,7 +52,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Who owns the code?",
-        a: "You do. On final payment, the source code, accounts and documentation are transferred to you.",
+        a: "Code ownership, project access and transfer arrangements are agreed in writing before work begins. The agreed project deliverables are provided at handover.",
       },
     ],
   },
@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
       "Platform and feature scoping",
       "Interface design following iOS and Android conventions",
       "Cross-platform or native build, chosen per project",
-      "Store listing, submission and release support",
+      "Release preparation and support, as agreed in the project scope",
     ],
     forWho: [
       "Businesses adding a mobile channel for existing customers",
