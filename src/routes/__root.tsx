@@ -82,6 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               logo: "/favicon.png",
               description: SITE.description,
               slogan: SITE.tagline,
+              telephone: SITE.phone,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: SITE.location.split(", ")[0],
+                addressRegion: SITE.location.split(", ")[1],
+                addressCountry: "IN",
+              },
               ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
               ...(SITE.email ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email } } : {}),
             },
