@@ -57,7 +57,7 @@ export function CtaBand() {
       <div className="container-site flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-end">
         <div>
           <h2 className="text-step-3">Have something to build?</h2>
-          <p className="mt-3 max-w-xl opacity-80">Tell us what you are working on. We reply with questions, not a sales deck.</p>
+          <p className="mt-3 max-w-xl opacity-80">Share your goals and what you need help with. We will discuss the project and a suitable next step.</p>
         </div>
         <Link to="/contact" className="inline-flex h-12 items-center rounded-md bg-brand-gradient px-6 font-semibold text-primary-foreground transition-opacity hover:opacity-90">Start a project</Link>
       </div>

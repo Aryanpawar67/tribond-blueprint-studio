@@ -64,7 +64,7 @@ function Index() {
 
       <section aria-labelledby="process" className="bg-secondary/60">
         <div className="container-site section-y">
-          <h2 id="process" className="max-w-xl text-step-2">Four steps, written down before we start</h2>
+          <h2 id="process" className="max-w-xl text-step-2">A considered process, from planning through handover</h2>
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS.map((p, i) => (
               <Reveal as="li" key={p.name} delay={i * 0.06}>

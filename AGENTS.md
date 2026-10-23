@@ -14,4 +14,4 @@
 - Per-route head tags go through `pageMeta()` in `src/lib/seo.ts`; JSON-LD must only describe content visible on that page.
 - Motion uses `m.*` components under the root `LazyMotion`/`MotionConfig reducedMotion="user"`; animate only opacity and transform.
 - Proof components (testimonials) render nothing when their data array is empty; never add placeholder proof.
-- Use supplied brand image assets for company logos; derive a separate square favicon from the supplied symbol.
+- Render the supplied company logo through the shared Logo component, and keep the browser favicon as a small local square copy of the brand symbol for consistent identification.
