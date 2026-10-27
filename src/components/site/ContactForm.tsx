@@ -5,25 +5,54 @@ import { validateInquiry, type Inquiry } from "@/lib/inquiry";
 const field = "mt-2 block w-full rounded-md border border-input bg-card px-3.5 py-3 text-base text-foreground aria-[invalid=true]:border-destructive";
 const label = "text-sm font-semibold";
 
+type Status = "idle" | "submitting" | "sent" | "error";
+
 export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof Inquiry, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sent" | "unavailable">("idle");
+  const [status, setStatus] = useState<Status>("idle");
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    if (fd.get("company_website")) return; // honeypot: silently drop bots
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    if (fd.get("company_website")) {
+      // Honeypot filled: pretend success without sending anything.
+      setStatus("sent");
+      return;
+    }
     const data = Object.fromEntries(fd) as unknown as Inquiry;
     const errs = validateInquiry(data);
     setErrors(errs);
     if (Object.keys(errs).length) {
-      e.currentTarget.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+      form.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
       return;
     }
-    if (!SITE.email) { setStatus("unavailable"); return; }
-    const body = `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "-"}\n\n${data.message}`;
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Project inquiry from " + data.name)}&body=${encodeURIComponent(body)}`;
-    setStatus("sent");
+
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/public/inquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...data, company_website: "" }),
+      });
+      if (!res.ok) throw new Error(`inquiry failed: ${res.status}`);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div role="status" aria-live="polite" className="rounded-md border border-border bg-card p-8">
+        <h2 className="text-xl font-semibold">Thank you, your inquiry has been received.</h2>
+        <p className="mt-3 max-w-prose text-muted-foreground">
+          We have your message and will reply at the email address you provided. If anything is urgent in the meantime,
+          you can also reach us at <a href={`mailto:${SITE.email}`} className="link-draw text-primary">{SITE.email}</a> or{" "}
+          <a href={`tel:${SITE.phone.replaceAll(" ", "")}`} className="link-draw text-primary">{SITE.phone}</a>.
+        </p>
+      </div>
+    );
   }
 
   const err = (k: keyof Inquiry) => errors[k] && <p id={`${k}-error`} className="mt-1.5 text-sm text-destructive">{errors[k]}</p>;
@@ -56,10 +85,20 @@ export function ContactForm() {
         <label htmlFor="company_website">Leave this empty</label>
         <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
-      <button type="submit" className="inline-flex h-12 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Send inquiry</button>
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="inline-flex h-12 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+      >
+        {status === "submitting" ? "Sending…" : "Send inquiry"}
+      </button>
       <div role="status" aria-live="polite">
-        {status === "sent" && <p className="text-success">Your email app should now open with the message filled in. Press send there to reach us.</p>}
-        {status === "unavailable" && <p className="text-destructive">Online inquiries are not connected yet, so this message was not sent. Please use the contact details on this page.</p>}
+        {status === "error" && (
+          <p className="text-destructive">
+            Something went wrong and your message was not sent. Please try again, or email us directly at{" "}
+            <a href={`mailto:${SITE.email}`} className="link-draw text-primary underline">{SITE.email}</a>.
+          </p>
+        )}
       </div>
     </form>
   );
