@@ -1,7 +1,8 @@
-import horizontalLogo from "@/assets/tribond-horizontal.png.asset.json";
+import horizontalLogo from "@/assets/rennexa-horizontal.png.asset.json";
+import { SITE } from "@/lib/site";
 
 export function Logo({ className = "h-12 w-40" }: { className?: string }) {
   return (
-    <img src={horizontalLogo.url} alt="Tribond Innovations LLP" className={`${className} object-contain object-left`} />
+    <img src={horizontalLogo.url} alt={SITE.legalName} className={`${className} object-contain object-left`} />
   );
 }

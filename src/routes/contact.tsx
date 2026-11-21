@@ -7,11 +7,11 @@ import { ContactForm } from "@/components/site/ContactForm";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     ...pageMeta({
-      title: "Contact | Start a project with Tribond Innovations",
-      description: "Contact Tribond Innovations LLP in Pune about your web, mobile app or product design project. Email tribondinnovations@gmail.com or send an inquiry online.",
+      title: `Contact | Start a project with ${SITE.name}`,
+      description: `Contact ${SITE.legalName} in Pune about your web, mobile app or product design project. Email ${SITE.email} or send an inquiry online.`,
       path: "/contact",
     }),
-    scripts: [jsonLd({ "@type": "ContactPage", name: "Contact Tribond Innovations LLP", url: "/contact" }), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])],
+    scripts: [jsonLd({ "@type": "ContactPage", name: `Contact ${SITE.legalName}`, url: "/contact" }), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])],
   }),
   component: ContactPage,
 });

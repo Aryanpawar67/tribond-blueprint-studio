@@ -10,11 +10,11 @@ export const Route = createFileRoute("/services/$slug")({
     return { service };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return { meta: [{ title: "Service not found | Tribond" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData) return { meta: [{ title: `Service not found | ${SITE.name}` }, { name: "robots", content: "noindex" }] };
     const s = loaderData.service;
     const path = `/services/${params.slug}`;
     return {
-      ...pageMeta({ title: `${s.name} | Tribond Innovations LLP`, description: s.definition.slice(0, 155).replace(/\s\S*$/, "") + ".", path, type: "article" }),
+      ...pageMeta({ title: `${s.name} | ${SITE.legalName}`, description: s.definition.slice(0, 155).replace(/\s\S*$/, "") + ".", path, type: "article" }),
       scripts: [
         jsonLd({ "@type": "Service", name: s.name, description: s.definition, provider: orgRef, areaServed: "Worldwide", url: path }),
         breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.name, path }]),

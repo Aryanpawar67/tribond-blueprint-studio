@@ -4,7 +4,15 @@ import { SITE } from "@/lib/site";
 
 describe("published company contact details", () => {
   it("uses the supplied contact email", () => {
-    expect(SITE.email).toBe("tribondinnovations@gmail.com");
+    expect(SITE.email).toBe("rennexainnovations@gmail.com");
+  });
+
+  it("uses the supplied company name", () => {
+    expect(SITE.legalName).toBe("RENNEXA INNOVATIONS LLP");
+  });
+
+  it("uses the tagline shown in the supplied logo", () => {
+    expect(SITE.tagline).toBe("Building Intelligent Solutions. Creating Real-World Impact.");
   });
 
   it("uses the supplied contact phone number", () => {

@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
-import primaryLogo from "@/assets/tribond-primary.png.asset.json";
+import primaryLogo from "@/assets/rennexa-primary.png.asset.json";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { CtaBand, PageHeader } from "@/components/site/Page";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     ...pageMeta({
-      title: "About | Tribond Innovations LLP",
-      description: "Meet Tribond Innovations LLP, an independent software development company based in Pune, Maharashtra, working directly with businesses on web, mobile and product design.",
+      title: `About | ${SITE.legalName}`,
+      description: `Meet ${SITE.legalName}, an independent software development company based in Pune, Maharashtra, working directly with businesses on web, mobile and product design.`,
       path: "/about",
     }),
     scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])],
@@ -31,7 +31,7 @@ function AboutPage() {
           <p className="mt-8 text-muted-foreground">See <Link to="/services" className="link-draw text-primary">our services</Link> or <Link to="/process" className="link-draw text-primary">how an engagement runs</Link>.</p>
         </div>
         <aside aria-labelledby="identity" className="md:col-span-4 md:col-start-9">
-          <img src={primaryLogo.url} alt="Tribond Innovations LLP. Ideas. Engineered into Impact." className="mb-8 h-auto w-full max-w-xs object-contain object-left" />
+          <img src={primaryLogo.url} alt={`${SITE.legalName}. ${SITE.tagline}`} className="mb-8 h-auto w-full max-w-xs object-contain object-left" />
           <h2 id="identity" className="text-lg font-semibold">Company details</h2>
           <dl className="mt-4 divide-y border-y text-sm">
             <div className="py-3"><dt className="text-muted-foreground">Legal name</dt><dd>{SITE.legalName}</dd></div>

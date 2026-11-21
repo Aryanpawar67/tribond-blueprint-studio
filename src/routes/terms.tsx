@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/site/Legal";
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
-  head: () => pageMeta({ title: "Terms of use | Tribond Innovations LLP", description: "The terms that apply when you use the Tribond Innovations LLP website. Project work is governed separately by a signed agreement for each engagement we take on.", path: "/terms" }),
+  head: () => pageMeta({ title: `Terms of use | ${SITE.legalName}`, description: `The terms that apply when you use the ${SITE.legalName} website. Project work is governed separately by a signed agreement for each engagement we take on.`, path: "/terms" }),
   component: () => (
     <LegalPage title="Terms of use">
       <p>These terms cover use of this website, operated by {SITE.legalName}.</p>

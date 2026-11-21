@@ -10,11 +10,11 @@ import { Testimonials } from "@/components/site/ProofSlot";
 export const Route = createFileRoute("/")({
   head: () => {
     const h = pageMeta({
-      title: "Tribond Innovations LLP | Software Development in Pune",
-      description: "An independent software development company in Pune, Maharashtra, building web products, mobile apps and digital experiences through direct, well-scoped collaboration.",
+      title: "Rennexa Innovations LLP | Software Development in Pune",
+      description: "RENNEXA INNOVATIONS LLP is an independent software development company in Pune, building web products, mobile apps and digital experiences through direct, well-scoped collaboration.",
       path: "/",
     });
-    return { ...h, scripts: [jsonLd({ "@type": "WebPage", name: "Tribond Innovations LLP", url: "/" }), faqLd(GENERAL_FAQS)] };
+    return { ...h, scripts: [jsonLd({ "@type": "WebPage", name: SITE.legalName, url: "/" }), faqLd(GENERAL_FAQS)] };
   },
   component: Index,
 });
@@ -25,9 +25,7 @@ function Index() {
     <>
       <section className="container-site pt-16 pb-20 md:pt-28 md:pb-28">
         <m.p className="eyebrow" {...t(0)}>{SITE.legalName}</m.p>
-        <m.h1 className="mt-5 max-w-[14ch] text-step-4" {...t(0.06)}>
-          Ideas. Engineered into <span className="bg-brand-gradient bg-clip-text text-transparent">Impact.</span>
-        </m.h1>
+        <m.h1 className="mt-5 max-w-[14ch] text-step-4" {...t(0.06)}>{SITE.tagline}</m.h1>
         <div className="mt-10 grid gap-8 md:grid-cols-12">
           <m.p className="measure text-step-1 leading-relaxed text-muted-foreground md:col-span-7 md:col-start-6" {...t(0.12)}>
             From early product decisions to launch, work directly with your development partner. Agree on a clear scope, review progress as the product takes shape, and receive a considered handover.

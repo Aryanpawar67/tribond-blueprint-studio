@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SERVICES, SITE } from "@/lib/site";
+import primaryLogo from "@/assets/rennexa-primary.png.asset.json";
 
 function NotFoundComponent() {
   return (
@@ -79,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: SITE.name,
               legalName: SITE.legalName,
               url: "/",
-              logo: "/favicon.png",
+              logo: primaryLogo.url,
               description: SITE.description,
               slogan: SITE.tagline,
               telephone: SITE.phone,

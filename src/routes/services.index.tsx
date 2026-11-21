@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SERVICES } from "@/lib/site";
+import { SERVICES, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { CtaBand, PageHeader } from "@/components/site/Page";
 import { Reveal } from "@/components/site/Reveal";
@@ -7,8 +7,8 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     ...pageMeta({
-      title: "Services | Tribond Innovations LLP",
-      description: "Explore web development, mobile app development and product design from Tribond Innovations LLP, an independent software company in Pune, Maharashtra.",
+      title: `Services | ${SITE.legalName}`,
+      description: `Explore web development, mobile app development and product design from ${SITE.legalName}, an independent software company in Pune, Maharashtra.`,
       path: "/services",
     }),
     scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])],

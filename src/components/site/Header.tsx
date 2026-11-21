@@ -3,6 +3,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { SITE } from "@/lib/site";
 
 const NAV = [
   { to: "/services", label: "Services" },
@@ -52,7 +53,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm">
       <div aria-hidden="true" className="scroll-progress h-0.5 bg-brand-gradient" style={{ transform: "scaleX(0)" }} />
       <div className="container-site flex h-16 items-center justify-between">
-        <Link to="/" aria-label="Tribond Innovations, home"><Logo /></Link>
+        <Link to="/" aria-label={`${SITE.name}, home`}><Logo /></Link>
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className={linkCls} activeProps={{ "aria-current": "page" }}>{n.label}</Link>

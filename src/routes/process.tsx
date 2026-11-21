@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PROCESS, GENERAL_FAQS } from "@/lib/site";
+import { PROCESS, GENERAL_FAQS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
 import { CtaBand, Faq, PageHeader } from "@/components/site/Page";
 import { Reveal } from "@/components/site/Reveal";
@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/process")({
   head: () => ({
     ...pageMeta({
-      title: "How we work | Tribond Innovations LLP",
+      title: `How we work | ${SITE.legalName}`,
       description: "A clear project process, from an initial conversation and written proposal through development reviews and an agreed handover.",
       path: "/process",
     }),

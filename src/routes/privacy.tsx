@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/site/Legal";
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageMeta({ title: "Privacy policy | Tribond Innovations LLP", description: "How Tribond Innovations LLP handles personal information you share through this website, including inquiry details, retention and your rights to access or delete them.", path: "/privacy" }),
+  head: () => pageMeta({ title: `Privacy policy | ${SITE.legalName}`, description: `How ${SITE.legalName} handles personal information you share through this website, including inquiry details, retention and your rights to access or delete them.`, path: "/privacy" }),
   component: () => (
     <LegalPage title="Privacy policy">
       <p>This policy explains what {SITE.legalName} collects through this website and how it is used.</p>

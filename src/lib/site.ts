@@ -2,11 +2,11 @@
 // Values wrapped in [CONFIRM: ...] are placeholders awaiting real details.
 export const SITE = {
   name: "Tribond Innovations",
-  legalName: "Tribond Innovations LLP",
-  tagline: "Ideas. Engineered into Impact.",
+  legalName: "RENNEXA INNOVATIONS LLP",
+  tagline: "Building Intelligent Solutions. Creating Real-World Impact.",
   description:
-    "Tribond Innovations LLP is an independent software development company in Pune, Maharashtra, helping businesses plan and build web products, mobile apps and digital tools.",
-  email: "tribondinnovations@gmail.com",
+    "RENNEXA INNOVATIONS LLP is an independent software development company in Pune, Maharashtra, helping businesses plan and build web products, mobile apps and digital tools.",
+  email: "rennexainnovations@gmail.com",
   phone: "+91 9021044679",
   location: "Pune, Maharashtra",
   sameAs: [] as string[], // [CONFIRM: real social profile URLs]
@@ -23,7 +23,7 @@ export type Service = {
   faqs: { q: string; a: string }[];
 };
 
-// [CONFIRM: service list] Assumed offerings; adjust to what Tribond actually sells.
+// [CONFIRM: service list] Assumed offerings; adjust to what Rennexa actually sells.
 export const SERVICES: Service[] = [
   {
     slug: "web-development",

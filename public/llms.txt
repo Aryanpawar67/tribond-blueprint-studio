@@ -1,6 +1,6 @@
-# Tribond Innovations LLP
+# RENNEXA INNOVATIONS LLP
 
-> Ideas. Engineered into Impact. Tribond Innovations LLP is an independent software development company based in Pune, Maharashtra, working with businesses on web products, mobile apps and product design.
+> Building Intelligent Solutions. Creating Real-World Impact. RENNEXA INNOVATIONS LLP is an independent software development company based in Pune, Maharashtra, working with businesses on web products, mobile apps and product design.
 
 ## Services
 - [Web product development](/services/web-development): custom websites, web apps and customer portals.
